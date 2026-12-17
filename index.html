@@ -1,0 +1,1031 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
+<title>수능 영어 10분 기출</title>
+<style>
+  :root{
+    --bg1:#EAF6FF;
+    --bg2:#D2ECFB;
+    --card:#FFFFFF;
+    --card2:#EAF6FF;
+    --ink:#13344D;
+    --sub:#5B7C94;
+    --accent:#1E9BE0;
+    --accent-dark:#0F6FA8;
+    --accent-soft:#DCEFFB;
+    --warm:#F0A23A;
+    --warm-soft:#FCEEDA;
+    --good:#2FAE66;
+    --good-soft:#E3F5E8;
+    --bad:#E2583F;
+    --bad-soft:#FBEAE6;
+    --line:#CFE8F7;
+    --radius:20px;
+  }
+  *{box-sizing:border-box;}
+  html,body{height:100%;}
+  body{
+    margin:0;
+    font-family:-apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Segoe UI", sans-serif;
+    background:linear-gradient(160deg, var(--bg1), var(--bg2));
+    color:var(--ink);
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+  }
+  .app{
+    width:100%;
+    max-width:460px;
+    min-height:100vh;
+    position:relative;
+    padding:0 14px 28px;
+  }
+  button{font-family:inherit;}
+  .screen{animation:fadeIn .25s ease;}
+  @keyframes fadeIn{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:translateY(0);}}
+
+  /* ---------- shared card/btn ---------- */
+  .card{
+    background:var(--card);
+    border-radius:var(--radius);
+    padding:20px;
+    box-shadow:0 10px 26px rgba(15,111,168,0.09);
+    border:1px solid var(--line);
+    margin-bottom:14px;
+  }
+  button.primary{
+    width:100%;
+    border:none;
+    background:linear-gradient(135deg,#2BA3E8,#0F6FA8);
+    color:#fff;
+    font-size:17px;
+    font-weight:800;
+    padding:18px;
+    border-radius:18px;
+    cursor:pointer;
+    box-shadow:0 12px 22px rgba(15,111,168,0.28);
+  }
+  button.primary:active{transform:scale(0.98);}
+  button.primary:disabled{
+    background:#CFE4F2;
+    color:#7FA0B3;
+    box-shadow:none;
+    cursor:not-allowed;
+  }
+  button.ghost{
+    border:1px solid var(--line);
+    background:var(--card);
+    color:var(--accent-dark);
+    font-size:13.5px;
+    font-weight:700;
+    padding:12px;
+    border-radius:14px;
+    cursor:pointer;
+  }
+  button.secondary-tile{
+    flex:1;
+    border:1px solid var(--line);
+    background:var(--card2);
+    color:var(--ink);
+    font-size:13.5px;
+    font-weight:700;
+    padding:14px 10px;
+    border-radius:16px;
+    cursor:pointer;
+    text-align:center;
+    line-height:1.5;
+  }
+  button.secondary-tile .sub{display:block;font-size:11px;color:var(--sub);font-weight:600;margin-top:2px;}
+  .tag{
+    display:inline-block;
+    font-size:12px;
+    font-weight:700;
+    color:var(--accent-dark);
+    background:var(--accent-soft);
+    padding:4px 10px;
+    border-radius:999px;
+  }
+
+  /* ---------- splash ---------- */
+  .splash{
+    position:fixed;inset:0;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    background:linear-gradient(160deg,#2BA3E8,#0F6FA8);
+    color:#fff;
+    text-align:center;
+    gap:14px;
+    z-index:50;
+  }
+  .splash .mark{
+    width:96px;height:96px;border-radius:26px;
+    background:rgba(255,255,255,0.14);
+    display:flex;align-items:center;justify-content:center;
+    font-size:40px;font-weight:900;
+    margin-bottom:4px;
+  }
+  .splash h1{margin:0;font-size:19px;font-weight:800;letter-spacing:-0.2px;}
+  .splash p{margin:0;font-size:13.5px;opacity:0.92;font-weight:500;}
+
+  /* ---------- home ---------- */
+  header.top{
+    padding:22px 2px 14px;
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  header.top .logo-chip{
+    width:42px;height:38px;border-radius:11px;
+    background:linear-gradient(135deg,#2BA3E8,#0F6FA8);
+    color:#fff;font-weight:900;font-size:15px;
+    display:flex;align-items:center;justify-content:center;
+    flex-shrink:0;
+  }
+  header.top .title{font-size:16.5px;font-weight:800;}
+  header.top .sub{font-size:11.5px;color:var(--sub);font-weight:600;}
+
+  .motive-card{
+    display:flex;
+    gap:10px;
+  }
+  .motive-pill{
+    flex:1;
+    background:var(--card2);
+    border-radius:16px;
+    padding:14px 12px;
+    text-align:center;
+  }
+  .motive-pill .big{font-size:18px;font-weight:900;color:var(--accent-dark);}
+  .motive-pill .lbl{font-size:11.5px;color:var(--sub);font-weight:700;margin-top:2px;}
+
+  .cta-wrap{
+    margin:18px 0 14px;
+    text-align:center;
+  }
+  .cta-wrap .cta-sub{
+    font-size:12.5px;color:var(--sub);font-weight:600;margin-bottom:10px;
+  }
+  .done-chip{
+    display:inline-flex;align-items:center;gap:6px;
+    background:var(--good-soft);color:var(--good);
+    font-weight:800;font-size:13px;
+    padding:7px 14px;border-radius:999px;margin-bottom:10px;
+  }
+
+  .secrow{display:flex;gap:10px;margin-top:4px;}
+
+  .area-cta{
+    display:flex;align-items:center;gap:12px;
+    width:100%;margin-top:12px;
+    padding:18px;
+    border-radius:18px;
+    border:1.5px solid var(--accent);
+    background:var(--accent-soft);
+    cursor:pointer;text-align:left;
+  }
+  .area-cta:active{transform:scale(0.98);}
+  .area-cta .ac-emo{font-size:26px;flex-shrink:0;}
+  .area-cta .ac-left{flex:1;min-width:0;}
+  .area-cta .ac-title{font-size:16px;font-weight:800;color:var(--accent-dark);margin-bottom:3px;}
+  .area-cta .ac-sub{
+    font-size:12px;color:var(--sub);font-weight:600;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  }
+  .area-cta .ac-arrow{font-size:20px;color:var(--accent-dark);font-weight:900;flex-shrink:0;}
+
+  /* ---------- area picker ---------- */
+  .backbar{
+    display:flex;align-items:center;gap:8px;
+    padding:20px 2px 6px;
+    font-weight:700;font-size:14.5px;
+  }
+  .backbar .back-btn{
+    width:30px;height:30px;border-radius:50%;
+    border:1px solid var(--line);background:var(--card);
+    display:flex;align-items:center;justify-content:center;
+    cursor:pointer;font-size:15px;color:var(--ink);
+  }
+  .area-opt{
+    display:flex;align-items:center;gap:12px;
+    padding:16px;
+    border-radius:16px;
+    border:1px solid var(--line);
+    background:var(--card);
+    margin-bottom:10px;
+    cursor:pointer;
+  }
+  .area-opt .emo{font-size:24px;width:36px;text-align:center;}
+  .area-opt .txt b{display:block;font-size:14.5px;}
+  .area-opt .txt span{font-size:12px;color:var(--sub);}
+  .area-opt.disabled{opacity:0.5;cursor:default;}
+  .area-opt.disabled .txt span{color:var(--bad);}
+
+  /* ---------- quiz ---------- */
+  .quiz-topbar{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:18px 2px 10px;
+  }
+  .quiz-topbar .prog{font-weight:800;font-size:14px;color:var(--accent-dark);}
+  .quiz-topbar .timer{
+    font-variant-numeric:tabular-nums;
+    font-weight:900;font-size:17px;
+    color:var(--ink);
+    background:var(--card);
+    border:1px solid var(--line);
+    padding:5px 12px;border-radius:999px;
+  }
+  .quiz-topbar .timer.low{color:var(--bad);}
+  .pause-btn{
+    width:34px;height:34px;border-radius:50%;
+    border:1px solid var(--line);background:var(--card);
+    font-size:14px;cursor:pointer;
+  }
+  .tabrow{
+    display:flex;gap:8px;margin-bottom:10px;
+  }
+  .tabrow button{
+    flex:1;
+    padding:10px;
+    border-radius:12px;
+    border:1.5px solid var(--line);
+    background:var(--card);
+    font-weight:700;font-size:13.5px;
+    color:var(--sub);
+    cursor:pointer;
+  }
+  .tabrow button.active{
+    background:var(--accent);
+    border-color:var(--accent);
+    color:#fff;
+  }
+  .passage-box{
+    font-size:14.5px;line-height:1.85;white-space:pre-wrap;
+    color:#13344D;
+    padding:16px;background:var(--card2);border-radius:14px;
+    border:1px solid var(--line);
+    max-height:44vh;overflow-y:auto;
+  }
+  .q-area{min-height:10px;}
+  .q-title{font-size:15px;font-weight:700;margin-bottom:12px;line-height:1.55;}
+  .opt{
+    display:flex;align-items:flex-start;gap:10px;
+    padding:13px 14px;border-radius:13px;
+    border:1.5px solid var(--line);
+    margin-bottom:8px;cursor:pointer;
+    font-size:14px;line-height:1.55;
+    background:var(--card);
+  }
+  .opt .circ{font-weight:800;color:var(--accent-dark);flex-shrink:0;}
+  .opt.selected{border-color:var(--accent);background:var(--accent-soft);font-weight:700;}
+  .opt.correct{border-color:var(--good);background:var(--good-soft);}
+  .opt.wrong{border-color:var(--bad);background:var(--bad-soft);}
+  .quiz-bottom{margin-top:14px;}
+
+  .pause-overlay{
+    position:absolute;inset:0;
+    background:rgba(251,247,238,0.92);
+    backdrop-filter:blur(2px);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    gap:14px;border-radius:var(--radius);
+    z-index:5;
+  }
+  .pause-overlay .emo{font-size:34px;}
+
+  /* ---------- result ---------- */
+  .score-card{text-align:center;padding:30px 10px 22px;}
+  .score-card .score{font-size:40px;font-weight:900;color:var(--accent-dark);}
+  .score-card .score span{font-size:18px;color:var(--sub);font-weight:700;}
+  .score-card .time-line{
+    margin-top:10px;font-size:14.5px;font-weight:700;color:var(--ink);
+  }
+  .score-card .goal-badge{
+    display:inline-block;margin-top:8px;
+    font-size:12.5px;font-weight:800;
+    padding:5px 12px;border-radius:999px;
+  }
+  .goal-badge.good{background:var(--good-soft);color:var(--good);}
+  .goal-badge.bad{background:var(--warm-soft);color:var(--warm);}
+
+  .review-row{
+    display:flex;align-items:center;gap:10px;
+    padding:12px 6px;
+    border-bottom:1px solid var(--line);
+    cursor:pointer;
+  }
+  .review-row:last-child{border-bottom:none;}
+  .review-row .mark{
+    width:26px;height:26px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    font-weight:900;font-size:13px;color:#fff;flex-shrink:0;
+  }
+  .review-row .mark.o{background:var(--good);}
+  .review-row .mark.x{background:var(--bad);}
+  .review-row .rtxt{font-size:13.5px;font-weight:600;flex:1;}
+  .review-row .chev{color:var(--sub);font-size:12px;}
+  .review-explain{
+    display:none;
+    font-size:13px;line-height:1.7;color:#5c5230;
+    background:var(--warm-soft);border:1px solid #f0dcb3;
+    border-radius:12px;padding:10px 12px;margin:0 6px 10px;
+  }
+  .review-explain.show{display:block;}
+
+  .result-actions{display:flex;flex-direction:column;gap:10px;margin-top:6px;}
+  button.share-btn{
+    width:100%;border:none;border-radius:16px;padding:15px;
+    background:var(--ink);color:#fff;font-weight:800;font-size:14.5px;cursor:pointer;
+  }
+  button.ad-btn{
+    width:100%;border-radius:16px;padding:15px;
+    background:var(--warm-soft);color:#8a5d14;border:1.5px dashed var(--warm);
+    font-weight:800;font-size:14.5px;cursor:pointer;
+  }
+  button.bonus-btn{
+    width:100%;border-radius:16px;padding:15px;
+    background:var(--accent-soft);color:var(--accent-dark);border:1.5px dashed var(--accent);
+    font-weight:800;font-size:14.5px;cursor:pointer;
+  }
+
+  /* ---------- toast / modal ---------- */
+  .toast{
+    position:fixed;left:50%;bottom:28px;transform:translateX(-50%);
+    background:var(--ink);color:#fff;font-size:13.5px;font-weight:700;
+    padding:11px 18px;border-radius:999px;z-index:90;
+    box-shadow:0 10px 24px rgba(0,0,0,0.2);
+    opacity:0;transition:opacity .2s ease;
+    pointer-events:none;
+  }
+  .toast.show{opacity:1;}
+
+  .modal-back{
+    position:fixed;inset:0;background:rgba(20,30,20,0.45);
+    display:flex;align-items:center;justify-content:center;
+    z-index:80;padding:20px;
+  }
+  .modal-box{
+    background:var(--card);border-radius:20px;padding:26px 22px;
+    max-width:340px;width:100%;text-align:center;
+  }
+  .modal-box .emo{font-size:34px;margin-bottom:6px;}
+  .modal-box h3{margin:0 0 8px;font-size:16.5px;}
+  .modal-box p{margin:0 0 18px;font-size:13px;color:var(--sub);line-height:1.6;}
+
+  footer.foot{
+    text-align:center;font-size:11px;color:#8FB3CC;margin-top:16px;line-height:1.7;
+  }
+</style>
+</head>
+<body>
+<div class="app" id="app"></div>
+
+<script>
+/* ======================= 문제 데이터 =======================
+   type: "어법" | "빈칸 추론" | "순서 배열" | "어휘" | "문장 삽입" | "요약문/주제"
+         — 영역별 연습에서 필터링에 쓰여요.
+   화작/언매 앱과 달리 각 question이 자기만의 passage를 가져요
+   (영어 지문은 세트당 1문항 구조가 자연스러워서).
+   세트를 추가하려면 이 배열에 같은 형식으로 객체를 추가하면 됩니다.
+================================================================ */
+const QUESTION_SETS = [
+  {
+    id:1, type:"어법", tag:"어법 · 밑줄 어법 오류 찾기",
+    questions:[
+      {passage:
+`Many scientists believe that regular exercise ① is linked to improved memory and mood. A recent study found that people ② who exercising at least three times a week showed noticeable gains in concentration. Researchers also noted that the benefits ③ were not limited to young adults; older participants ④ experienced similar improvements. These findings suggest that staying active ⑤ plays a crucial role in mental health.`,
+       q:"다음 글의 밑줄 친 부분 중, 어법상 틀린 것은?",
+       options:["is linked","who exercising","were not limited","experienced","plays"],
+       answer:1, explain:"관계대명사절의 동사이므로 'who exercising'이 아니라 'who exercised'처럼 정동사 형태가 와야 해요. 정답은 ②예요."},
+      {passage:
+`Libraries have long served as spaces for quiet study, but many ① have begun offering collaborative work areas as well. A librarian at a city branch explained that students often ② needs a place to discuss group projects. To meet this demand, the library added small rooms ③ equipped with whiteboards and screens. Staff members say the new spaces ④ have become popular almost overnight. The library now plans ⑤ to expand the program next year.`,
+       q:"다음 글의 밑줄 친 부분 중, 어법상 틀린 것은?",
+       options:["have begun","needs a place","equipped with","have become","to expand"],
+       answer:1, explain:"주어 'students'가 복수이므로 동사는 'need'가 되어야 해요. 정답은 ②예요."},
+      {passage:
+`Coral reefs support an enormous variety of marine life, and their health ① is closely tied to water temperature. When ocean temperatures rise even slightly, corals can expel the algae ② that live in their tissues, a process known as bleaching. Scientists warn that repeated bleaching events ③ weakens reefs over time. Some reefs ④ have shown signs of recovery after temperatures returned to normal, but others ⑤ have not fully recovered.`,
+       q:"다음 글의 밑줄 친 부분 중, 어법상 틀린 것은?",
+       options:["is closely tied","that live","weakens reefs","have shown","have not fully recovered"],
+       answer:2, explain:"주어 'repeated bleaching events'가 복수이므로 동사는 'weaken'이 되어야 해요. 정답은 ③이에요."}
+    ]
+  },
+  {
+    id:2, type:"빈칸 추론", tag:"빈칸 추론",
+    questions:[
+      {passage:
+`When people learn a new skill, they often focus only on practicing the parts they already do well, since this feels productive and boosts confidence. However, real improvement usually comes from doing the opposite: deliberately seeking out the parts that are _____. By facing these weaker areas directly, learners expose the specific gaps in their understanding and give themselves a chance to close them.`,
+       q:"다음 빈칸에 들어갈 말로 가장 적절한 것은?",
+       options:["already comfortable and familiar","most difficult or unfamiliar","unrelated to the skill entirely","easiest to repeat without thinking","impossible to ever improve"],
+       answer:1, explain:"빈칸 뒤에서 이런 약점 영역을 직접 마주해야 이해의 공백을 메울 수 있다고 했으므로, 빈칸에는 '가장 어렵거나 익숙하지 않은 부분'이 들어가야 해요. 정답은 ②예요."},
+      {passage:
+`Many companies today design their offices with open floor plans, hoping to encourage spontaneous conversation among employees. Yet several workplace studies have found that open offices can actually _____ communication, as constant noise and lack of privacy lead workers to retreat into headphones or private messaging instead of talking face to face.`,
+       q:"다음 빈칸에 들어갈 말로 가장 적절한 것은?",
+       options:["dramatically increase","completely eliminate the need for","unexpectedly reduce","have no effect on","perfectly balance"],
+       answer:2, explain:"소음과 사생활 부족으로 직원들이 헤드폰이나 메신저 뒤로 숨는다고 했으므로, 빈칸에는 '의사소통을 오히려 줄인다'는 내용이 적절해요. 정답은 ③이에요."},
+      {passage:
+`A common mistake among new investors is assuming that a stock's past performance guarantees its future results. In reality, markets are influenced by countless unpredictable factors, which means that even a stock with years of steady growth can suddenly decline. Experienced investors therefore remind beginners that past success should be treated as _____, not as a promise of what is to come.`,
+       q:"다음 빈칸에 들어갈 말로 가장 적절한 것은?",
+       options:["a guarantee of future profit","one factor among many, not a guarantee","completely irrelevant information","the only thing worth considering","proof that the stock will keep rising"],
+       answer:1, explain:"과거 성과가 미래를 보장하지 않는다고 했으므로, 빈칸에는 '여러 요인 중 하나일 뿐, 보장이 아니다'라는 내용이 들어가야 해요. 정답은 ②예요."}
+    ]
+  },
+  {
+    id:3, type:"순서 배열", tag:"순서 배열 · (A)(B)(C)",
+    questions:[
+      {passage:
+`For centuries, sailors relied on the stars to find their way across open water.
+
+(A) Even so, many modern sailors still learn celestial navigation as a backup skill, in case electronic systems ever fail.
+(B) This method required a deep understanding of star positions and careful calculations, but it allowed ships to cross oceans with impressive accuracy.
+(C) Eventually, the invention of satellite navigation made this traditional skill far less necessary for everyday sailing.`,
+       q:"주어진 글 다음에 이어질 글의 순서로 가장 적절한 것은?",
+       options:["(A)-(B)-(C)","(A)-(C)-(B)","(B)-(A)-(C)","(B)-(C)-(A)","(C)-(A)-(B)"],
+       answer:3, explain:"별을 이용한 항해 방법을 설명하는 (B), 그 방법이 위성 항법 때문에 덜 필요해졌다는 (C), 그럼에도 여전히 배운다는 (A) 순으로 이어지는 것이 자연스러워요. 정답은 ④ (B)-(C)-(A)예요."},
+      {passage:
+`Honeybees communicate the location of food sources to other bees through a behavior known as the waggle dance.
+
+(A) The angle and duration of the waggle run convey the direction and distance of the food relative to the sun.
+(B) In response, nearby bees often follow the dancer closely, sensing the vibrations with their antennae.
+(C) Once the dance begins, the bee moves in a figure-eight pattern while vibrating its body.`,
+       q:"주어진 글 다음에 이어질 글의 순서로 가장 적절한 것은?",
+       options:["(A)-(B)-(C)","(A)-(C)-(B)","(B)-(A)-(C)","(C)-(A)-(B)","(C)-(B)-(A)"],
+       answer:3, explain:"춤이 시작되는 모습을 설명하는 (C), 각도와 지속 시간이 정보를 전달한다는 (A), 주변 벌들이 반응한다는 (B) 순서가 자연스러워요. 정답은 ④ (C)-(A)-(B)예요."},
+      {passage:
+`In the early twentieth century, many cities faced growing problems caused by horse-drawn transportation, including waste and traffic congestion.
+
+(A) As a result, urban planners began searching for alternatives that could move people more efficiently.
+(B) The automobile soon emerged as a promising solution, offering faster and cleaner transportation.
+(C) Within a few decades, cars had become the dominant mode of transportation in most major cities.`,
+       q:"주어진 글 다음에 이어질 글의 순서로 가장 적절한 것은?",
+       options:["(A)-(B)-(C)","(A)-(C)-(B)","(B)-(A)-(C)","(B)-(C)-(A)","(C)-(A)-(B)"],
+       answer:0, explain:"문제 상황의 대안을 찾기 시작했다는 (A), 자동차가 해결책으로 떠올랐다는 (B), 결국 자동차가 지배적 수단이 되었다는 (C) 순서가 자연스러워요. 정답은 ① (A)-(B)-(C)예요."}
+    ]
+  },
+  {
+    id:4, type:"어휘", tag:"어휘 · 문맥상 낱말 쓰임",
+    questions:[
+      {passage:
+`Urban gardens have become increasingly ① popular in recent years, as more city residents look for ways to grow their own food. These small plots allow people to ② reduce their reliance on store-bought produce while also building a sense of community. Some gardens even donate their ③ surplus vegetables to local food banks, helping neighbors in need. However, finding enough ④ scarce land in crowded cities remains a major challenge for new gardeners. Despite these obstacles, interest in urban gardening continues to ⑤ grow.`,
+       q:"다음 글의 밑줄 친 부분 중, 문맥상 낱말의 쓰임이 적절하지 않은 것은?",
+       options:["popular","reduce","surplus","scarce","grow"],
+       answer:3, explain:"'충분한 희소한(scarce) 땅을 찾는 것'은 의미가 모순돼요. 문맥상 '충분한 가용 부지(available land)'가 되어야 자연스러우므로 정답은 ④예요."},
+      {passage:
+`Many companies now use customer feedback to ① improve their products before releasing updates. By analyzing complaints and suggestions, teams can ② identify common problems that users experience. This process allows companies to ③ ignore the most urgent issues first, saving both time and resources. Some businesses even invite loyal customers to test early versions, gathering feedback that is ④ incorporated into the final design. Overall, this approach helps companies stay ⑤ responsive to their customers' needs.`,
+       q:"다음 글의 밑줄 친 부분 중, 문맥상 낱말의 쓰임이 적절하지 않은 것은?",
+       options:["improve","identify","ignore","incorporated","responsive"],
+       answer:2, explain:"문맥상 '가장 시급한 문제를 먼저 처리(address/prioritize)한다'는 내용이어야 하는데 'ignore(무시하다)'는 의미가 반대되므로 정답은 ③이에요."},
+      {passage:
+`Sleep plays an essential role in maintaining both physical and mental health. During deep sleep, the body works to ① repair damaged tissue and strengthen the immune system. The brain also uses this time to ② consolidate memories formed during the day. Without enough sleep, people often experience ③ sharper concentration and slower reaction times. Experts recommend maintaining a consistent sleep schedule to help the body ④ regulate its internal clock. Over time, poor sleep habits can ⑤ contribute to a range of health problems.`,
+       q:"다음 글의 밑줄 친 부분 중, 문맥상 낱말의 쓰임이 적절하지 않은 것은?",
+       options:["repair","consolidate","sharper","regulate","contribute"],
+       answer:2, explain:"수면이 부족하면 집중력이 '더 예리해지는(sharper)' 것이 아니라 오히려 떨어져야 문맥에 맞으므로 정답은 ③이에요."}
+    ]
+  },
+  {
+    id:5, type:"문장 삽입", tag:"문장 삽입 · 글의 흐름",
+    questions:[
+      {passage:
+`주어진 문장: "However, this convenience comes with a hidden cost to the environment."
+
+Fast fashion brands release new clothing collections at an astonishing pace, often every few weeks. ( ① ) Consumers are drawn to these constantly changing styles because they are both affordable and trendy. ( ② ) Shoppers can update their wardrobes frequently without spending a large amount of money. ( ③ ) Producing clothing this quickly requires enormous amounts of water, energy, and raw materials. ( ④ ) Much of this clothing also ends up in landfills within just a year or two of purchase. ( ⑤ ) As awareness of these issues grows, some consumers are beginning to seek more sustainable alternatives.`,
+       q:"글의 흐름으로 보아, 주어진 문장이 들어가기에 가장 적절한 곳은?",
+       options:["첫 번째 자리","두 번째 자리","세 번째 자리","네 번째 자리","다섯 번째 자리"],
+       answer:2, explain:"저렴하고 유행에 맞게 옷을 자주 바꿀 수 있다는 '편리함'을 설명한 뒤, 그 편리함에 '숨겨진 환경 비용'이 있다는 내용으로 전환되어야 하므로 정답은 ③이에요."},
+      {passage:
+`주어진 문장: "In fact, several studies have found no meaningful difference in outcomes between the two approaches."
+
+Many students believe that studying late at night helps them absorb information better than studying in the morning. ( ① ) This belief is often based on personal experience rather than scientific evidence. ( ② ) Some students feel more alert and focused after the sun goes down, which reinforces this idea. ( ③ ) Researchers, however, have examined this question directly by comparing test scores of morning and night studiers. ( ④ ) What seems to matter far more than timing is the total amount of quality study time. ( ⑤ ) Based on this, experts suggest students choose whichever time best fits their daily schedule.`,
+       q:"글의 흐름으로 보아, 주어진 문장이 들어가기에 가장 적절한 곳은?",
+       options:["첫 번째 자리","두 번째 자리","세 번째 자리","네 번째 자리","다섯 번째 자리"],
+       answer:3, explain:"연구자들이 아침과 밤에 공부하는 학생들의 점수를 비교했다는 내용 뒤에, 실제로는 '두 방식 사이에 의미 있는 차이가 없었다'는 연구 결과가 이어져야 하므로 정답은 ④예요."},
+      {passage:
+`주어진 문장: "Yet not everyone has equal access to this kind of technology."
+
+Telemedicine allows patients to consult doctors remotely using video calls and messaging apps. ( ① ) This service has made healthcare more convenient, especially for people living in rural areas far from hospitals. ( ② ) Patients can receive medical advice without spending hours traveling to a clinic. ( ③ ) Reliable internet access and a smartphone or computer are required to use these services effectively. ( ④ ) Older adults and low-income families are often less likely to have these resources. ( ⑤ ) Closing this gap remains an important challenge for healthcare providers.`,
+       q:"글의 흐름으로 보아, 주어진 문장이 들어가기에 가장 적절한 곳은?",
+       options:["첫 번째 자리","두 번째 자리","세 번째 자리","네 번째 자리","다섯 번째 자리"],
+       answer:2, explain:"원격 진료의 편리함을 설명한 뒤, '그러나 모두가 이 기술에 동등하게 접근할 수 있는 것은 아니다'라는 전환이 와야 다음 문장의 '필요한 조건' 설명과 자연스럽게 이어지므로 정답은 ③이에요."}
+    ]
+  },
+  {
+    id:6, type:"요약문/주제", tag:"요약문 · 주제",
+    questions:[
+      {passage:
+`When people make decisions under time pressure, they often rely on simple mental shortcuts rather than carefully weighing every option. While these shortcuts can save valuable time, they can also lead to errors, especially in complex situations where quick judgments overlook important details. Recognizing when a decision truly requires careful analysis, rather than a fast guess, can help people avoid costly mistakes.`,
+       q:"다음 글의 요지로 가장 적절한 것은?",
+       options:["시간 압박이 모든 의사결정의 질을 떨어뜨린다.","복잡한 결정일수록 신속한 직관을 우선해야 한다.","신속한 판단이 필요한 때와 신중한 분석이 필요한 때를 구별하는 것이 중요하다.","단순한 사고의 지름길은 항상 오류로 이어진다.","시간 압박 속에서는 결정을 내리지 않는 것이 최선이다."],
+       answer:2, explain:"지문은 '시간이 걸리더라도 신중한 분석이 필요한 순간을 알아차리는 것이 중요하다'고 말하고 있으므로 정답은 ③이에요."},
+      {passage:
+`Many parents assume that praising a child for being "smart" will boost the child's confidence and motivation. However, research suggests that this kind of praise can backfire, making children afraid to attempt difficult tasks for fear of appearing less intelligent if they fail. In contrast, praising a child's effort and strategy tends to encourage persistence, even when tasks become challenging.`,
+       q:"다음 글의 요지로 가장 적절한 것은?",
+       options:["지능에 대한 칭찬이 노력에 대한 칭찬보다 항상 효과적이다.","아이를 칭찬하는 것은 자신감에 전혀 영향을 주지 않는다.","노력과 전략에 대한 칭찬이 지능에 대한 칭찬보다 끈기를 더 잘 길러준다.","아이들은 실패를 두려워하지 않도록 타고난다.","부모는 아이를 칭찬하지 않는 것이 가장 바람직하다."],
+       answer:2, explain:"지능 칭찬은 실패를 두려워하게 만들 수 있지만, 노력과 전략에 대한 칭찬은 끈기를 길러준다고 했으므로 정답은 ③이에요."},
+      {passage:
+`As cities grow increasingly crowded, many urban planners are turning to vertical green spaces, such as rooftop gardens and living walls, as a way to bring nature back into dense environments. These installations not only improve air quality but also help reduce indoor temperatures, lowering energy costs for heating and cooling. By reimagining unused vertical surfaces as green space, cities can expand the benefits of nature without requiring additional land.`,
+       q:"다음 글의 주제로 가장 적절한 것은?",
+       options:["도시의 인구 밀도를 줄이는 것이 녹지 확보의 유일한 방법이다.","수직 녹지 공간은 추가 토지 없이도 도시에 자연의 이점을 더할 수 있다.","옥상 정원은 에너지 비용에 아무런 영향을 주지 않는다.","벽면 녹화는 공기질 개선 효과가 없다.","도시 계획가들은 녹지 공간 확충에 관심이 없다."],
+       answer:1, explain:"수직 녹지 공간(옥상 정원, 벽면 녹화)이 추가 토지 없이도 자연의 이점을 도시에 더할 수 있다는 것이 핵심 내용이므로 정답은 ②예요."}
+    ]
+  }
+];
+
+/* ======================= 공통 유틸 ======================= */
+const CIRC = ["①","②","③","④","⑤"];
+const STORE_KEY = "eng10_v1_state";
+
+function todayStr(d=new Date()){
+  const y=d.getFullYear(), m=String(d.getMonth()+1).padStart(2,"0"), day=String(d.getDate()).padStart(2,"0");
+  return `${y}-${m}-${day}`;
+}
+function fmtDateLabel(d=new Date()){
+  const days=["일","월","화","수","목","금","토"];
+  return `${d.getMonth()+1}월 ${d.getDate()}일 (${days[d.getDay()]})`;
+}
+function fmtMMSS(sec){
+  const m=String(Math.floor(sec/60)).padStart(2,"0");
+  const s=String(sec%60).padStart(2,"0");
+  return `${m}:${s}`;
+}
+function escapeHtml(str){
+  return String(str).replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;");
+}
+function loadState(){
+  try{
+    const raw=localStorage.getItem(STORE_KEY);
+    const s = raw? JSON.parse(raw) : {};
+    return {
+      history: s.history || {},
+      sessionTimes: s.sessionTimes || [],
+      wrongBank: s.wrongBank || [],
+      bonusToday: s.bonusToday || {date:"", count:0},
+    };
+  }catch(e){ return {history:{}, sessionTimes:[], wrongBank:[], bonusToday:{date:"", count:0}}; }
+}
+function saveState(s){ try{ localStorage.setItem(STORE_KEY, JSON.stringify(s)); }catch(e){} }
+
+const FREE_BONUS_PER_DAY = 2; // 광고 없이 바로 주는 보너스 세트 수
+function getBonusCount(){
+  return (state.bonusToday && state.bonusToday.date===todayKey) ? state.bonusToday.count : 0;
+}
+function addBonusCount(){
+  state.bonusToday = { date: todayKey, count: getBonusCount()+1 };
+  saveState(state);
+}
+function calcStreak(history, fromDateStr){
+  let streak=0, d=new Date(fromDateStr+"T00:00:00");
+  while(history[todayStr(d)]){ streak++; d.setDate(d.getDate()-1); }
+  return streak;
+}
+function calcAverage(times){
+  if(!times || !times.length) return null;
+  return Math.round(times.reduce((a,b)=>a+b,0)/times.length);
+}
+function dayIndexFor(dateStr){
+  const base=new Date("2024-01-01T00:00:00");
+  const cur=new Date(dateStr+"T00:00:00");
+  const days=Math.floor((cur-base)/86400000);
+  return ((days % QUESTION_SETS.length)+QUESTION_SETS.length)%QUESTION_SETS.length;
+}
+function getSetById(id){ return QUESTION_SETS.find(s=>s.id===id); }
+function getQuestionByQid(qid){
+  const [setId, qi] = qid.split("-").map(Number);
+  const set = getSetById(setId);
+  if(!set) return null;
+  const qq = set.questions[qi];
+  return { qid, setId, tag:set.tag, passage:qq.passage, q:qq.q, options:qq.options, answer:qq.answer, explain:qq.explain };
+}
+function buildSessionItems(set){
+  return set.questions.map((qq,i)=>({
+    qid:`${set.id}-${i}`, setId:set.id, tag:set.tag, passage:qq.passage,
+    q:qq.q, options:qq.options, answer:qq.answer, explain:qq.explain
+  }));
+}
+
+let state = loadState();
+const todayKey = todayStr();
+
+function showToast(msg){
+  let t = document.getElementById("toastEl");
+  if(!t){
+    t = document.createElement("div");
+    t.id="toastEl"; t.className="toast";
+    document.body.appendChild(t);
+  }
+  t.textContent = msg;
+  t.classList.add("show");
+  clearTimeout(t._timer);
+  t._timer = setTimeout(()=>t.classList.remove("show"), 1800);
+}
+
+const root = document.getElementById("app");
+
+/* ======================= 1. 스플래시 ======================= */
+function renderSplash(){
+  root.innerHTML = `
+    <div class="splash">
+      <div class="mark">10</div>
+      <h1>수능 영어 10분 기출</h1>
+      <p>등굣길 10분, 영어 독해 감각 유지</p>
+    </div>
+  `;
+  // 데이터 로딩을 흉내내는 짧은 지연 후 홈으로 전환 (1.1초)
+  setTimeout(routeToInitialScreen, 1100);
+}
+
+/* 앱인토스 "주요 기능" 딥링크 진입점.
+   intoss://{appName}/?screen=review  → 오답 복습으로 바로 진입
+   intoss://{appName}/?screen=practice → 영역별 연습 화면으로 바로 진입
+   intoss://{appName}/?screen=daily   → 오늘의 10분 영어 바로 시작
+   파라미터가 없거나 알 수 없으면 홈 화면으로 진입 */
+function routeToInitialScreen(){
+  const screen = new URLSearchParams(location.search).get("screen");
+  if(screen==="review" && state.wrongBank.length>0){
+    startQuiz("review");
+  } else if(screen==="practice"){
+    renderAreaPicker();
+  } else if(screen==="daily" && !state.history[todayKey]){
+    startQuiz("daily");
+  } else {
+    renderHome();
+  }
+}
+
+/* ======================= 2. 홈 ======================= */
+function renderHome(){
+  const streak = calcStreak(state.history, todayKey);
+  const avg = calcAverage(state.sessionTimes);
+  const doneToday = state.history[todayKey];
+  const wrongCount = state.wrongBank.length;
+
+  root.innerHTML = `
+  <div class="screen">
+    <header class="top">
+      <div class="logo-chip">10</div>
+      <div>
+        <div class="title">수능 영어 10분 기출</div>
+        <div class="sub">${fmtDateLabel()}</div>
+      </div>
+    </header>
+
+    <div class="card motive-card">
+      <div class="motive-pill">
+        <div class="big">🔥 ${streak}일</div>
+        <div class="lbl">연속 풀이 중</div>
+      </div>
+      <div class="motive-pill">
+        <div class="big">${avg!=null ? fmtMMSS(avg) : "–:–"}</div>
+        <div class="lbl">평균 풀이 시간</div>
+      </div>
+    </div>
+
+    <div class="cta-wrap">
+      ${doneToday ? `<div class="done-chip">✅ 오늘 학습 완료</div>` : `<div class="cta-sub">오늘의 영어 독해 3문제, 10분 안에 풀어볼까요?</div>`}
+      <button class="primary" id="ctaBtn">${doneToday ? "오늘 결과 다시 보기" : "오늘의 10분 영어 시작"}</button>
+    </div>
+
+    <div class="secrow">
+      <button class="secondary-tile" id="wrongBtn">오답 복습하기<span class="sub">${wrongCount>0 ? wrongCount+"문제 대기 중" : "기록 없음"}</span></button>
+    </div>
+
+    <button class="area-cta" id="areaBtn">
+      <div class="ac-emo">📝🧩🔀</div>
+      <div class="ac-left">
+        <div class="ac-title">영역별 연습</div>
+        <div class="ac-sub">어법 · 빈칸 추론 · 순서 배열 · 어휘 · 문장 삽입 · 요약문/주제</div>
+      </div>
+      <div class="ac-arrow">›</div>
+    </button>
+
+    <footer class="foot">하루 딱 10분, 수능 영어 독해 감각을 유지해요.</footer>
+  </div>
+  `;
+
+  document.getElementById("ctaBtn").onclick = () => {
+    if(doneToday){
+      const items = doneToday.results.map(r => getQuestionByQid(r.qid));
+      const answersMap = {}; doneToday.results.forEach(r=>answersMap[r.qid]=r.chosen);
+      renderResult({items, answersMap, elapsedSeconds:doneToday.seconds, mode:"daily"});
+    } else {
+      startQuiz("daily");
+    }
+  };
+  document.getElementById("wrongBtn").onclick = () => {
+    if(wrongCount===0){ showToast("아직 틀린 문제가 없어요! 완벽해요 🎉"); return; }
+    startQuiz("review");
+  };
+  document.getElementById("areaBtn").onclick = renderAreaPicker;
+}
+
+/* ======================= 영역별 연습 picker ======================= */
+function renderAreaPicker(){
+  root.innerHTML = `
+  <div class="screen">
+    <div class="backbar">
+      <div class="back-btn" id="backHome">←</div>
+      <span>영역별 연습</span>
+    </div>
+    <div class="area-opt" data-type="어법">
+      <div class="emo">📝</div>
+      <div class="txt"><b>어법</b><span>밑줄 친 부분 중 어법상 틀린 것 찾기</span></div>
+    </div>
+    <div class="area-opt" data-type="빈칸 추론">
+      <div class="emo">🧩</div>
+      <div class="txt"><b>빈칸 추론</b><span>문맥상 빈칸에 들어갈 말 추론하기</span></div>
+    </div>
+    <div class="area-opt" data-type="순서 배열">
+      <div class="emo">🔀</div>
+      <div class="txt"><b>순서 배열</b><span>(A)(B)(C) 문단 순서 배열하기</span></div>
+    </div>
+    <div class="area-opt" data-type="어휘">
+      <div class="emo">🔤</div>
+      <div class="txt"><b>어휘</b><span>문맥상 낱말 쓰임이 적절하지 않은 것 찾기</span></div>
+    </div>
+    <div class="area-opt" data-type="문장 삽입">
+      <div class="emo">📌</div>
+      <div class="txt"><b>문장 삽입</b><span>주어진 문장이 들어갈 위치 찾기</span></div>
+    </div>
+    <div class="area-opt" data-type="요약문/주제">
+      <div class="emo">🎯</div>
+      <div class="txt"><b>요약문 · 주제</b><span>글의 요지 · 주제 파악하기</span></div>
+    </div>
+  </div>
+  `;
+  document.getElementById("backHome").onclick = renderHome;
+  root.querySelectorAll(".area-opt[data-type]").forEach(el=>{
+    el.onclick = () => {
+      const type = el.dataset.type;
+      const pool = QUESTION_SETS.filter(s=>s.type===type);
+      const pick = pool[Math.floor(Math.random()*pool.length)];
+      startQuiz("practice", pick);
+    };
+  });
+}
+
+/* ======================= 3. 퀴즈 엔진 ======================= */
+let session = null;
+let quizInterval = null;
+
+function startQuiz(mode, forcedSet){
+  let items;
+  if(mode==="daily"){
+    items = buildSessionItems(QUESTION_SETS[dayIndexFor(todayKey)]);
+  } else if(mode==="practice"){
+    items = buildSessionItems(forcedSet);
+  } else if(mode==="review"){
+    items = state.wrongBank.map(getQuestionByQid).filter(Boolean);
+  }
+  session = {
+    mode, items, index:0, answers:{},
+    timerMode: mode==="daily" ? "countdown" : "countup",
+    seconds: mode==="daily" ? 600 : 0,
+    paused:false,
+  };
+  renderQuizItem();
+  clearInterval(quizInterval);
+  quizInterval = setInterval(tickTimer, 1000);
+}
+
+function tickTimer(){
+  if(!session || session.paused) return;
+  if(session.timerMode==="countdown"){
+    session.seconds--;
+    updateTimerDisplay();
+    if(session.seconds<=0){ clearInterval(quizInterval); finalizeQuiz(true); }
+  } else {
+    session.seconds++;
+    updateTimerDisplay();
+  }
+}
+function updateTimerDisplay(){
+  const el = document.getElementById("quizTimer");
+  if(!el) return;
+  el.textContent = fmtMMSS(Math.max(session.seconds,0));
+  el.classList.toggle("low", session.timerMode==="countdown" && session.seconds<=30);
+}
+
+function renderQuizItem(){
+  const it = session.items[session.index];
+  const prevIt = session.items[session.index-1];
+  const defaultTab = (session.index===0 || !prevIt || prevIt.passage!==it.passage) ? "passage" : "question";
+  session.activeTab = defaultTab;
+
+  const isLast = session.index === session.items.length-1;
+  const modeLabel = session.mode==="daily" ? "오늘의 영어" : session.mode==="practice" ? "영역별 연습" : "오답 복습";
+
+  root.innerHTML = `
+  <div class="screen" style="position:relative;">
+    <div class="quiz-topbar">
+      <div class="prog">${session.index+1} / ${session.items.length} · ${modeLabel}</div>
+      <div style="display:flex;align-items:center;gap:8px;">
+        <div class="timer" id="quizTimer">${fmtMMSS(session.seconds)}</div>
+        <button class="pause-btn" id="pauseBtn">⏸</button>
+      </div>
+    </div>
+
+    <div class="tabrow">
+      <button id="tabPassage" class="${defaultTab==='passage'?'active':''}">지문 보기</button>
+      <button id="tabQuestion" class="${defaultTab==='question'?'active':''}">문제 보기</button>
+    </div>
+
+    <div class="card" id="contentCard" style="position:relative;">
+      <div id="passageView" style="display:${defaultTab==='passage'?'block':'none'};">
+        <span class="tag">${it.tag}</span>
+        <div class="passage-box" style="margin-top:10px;">${escapeHtml(it.passage)}</div>
+      </div>
+      <div id="questionView" class="q-area" style="display:${defaultTab==='question'?'block':'none'};">
+        <div class="q-title">${escapeHtml(it.q)}</div>
+        <div id="optsWrap"></div>
+      </div>
+    </div>
+
+    <div class="quiz-bottom">
+      <button class="primary" id="nextBtn" disabled>${isLast ? "채점하기" : "다음 문제"}</button>
+    </div>
+  </div>
+  `;
+
+  const optsWrap = document.getElementById("optsWrap");
+  it.options.forEach((opt, oi)=>{
+    const el = document.createElement("div");
+    el.className = "opt";
+    el.innerHTML = `<span class="circ">${CIRC[oi]}</span><span>${escapeHtml(opt)}</span>`;
+    el.onclick = () => {
+      session.answers[it.qid] = oi;
+      optsWrap.querySelectorAll(".opt").forEach(o=>o.classList.remove("selected"));
+      el.classList.add("selected");
+      document.getElementById("nextBtn").disabled = false;
+    };
+    optsWrap.appendChild(el);
+  });
+  if(session.answers[it.qid]!==undefined){
+    document.getElementById("nextBtn").disabled = false;
+    optsWrap.children[session.answers[it.qid]].classList.add("selected");
+  }
+
+  document.getElementById("tabPassage").onclick = () => switchTab("passage");
+  document.getElementById("tabQuestion").onclick = () => switchTab("question");
+  document.getElementById("nextBtn").onclick = () => {
+    if(isLast){ clearInterval(quizInterval); finalizeQuiz(false); }
+    else { session.index++; renderQuizItem(); }
+  };
+  document.getElementById("pauseBtn").onclick = togglePause;
+}
+function switchTab(tab){
+  session.activeTab = tab;
+  document.getElementById("tabPassage").classList.toggle("active", tab==="passage");
+  document.getElementById("tabQuestion").classList.toggle("active", tab==="question");
+  document.getElementById("passageView").style.display = tab==="passage" ? "block":"none";
+  document.getElementById("questionView").style.display = tab==="question" ? "block":"none";
+}
+function togglePause(){
+  session.paused = !session.paused;
+  const card = document.getElementById("contentCard");
+  let overlay = document.getElementById("pauseOverlay");
+  if(session.paused){
+    if(!overlay){
+      overlay = document.createElement("div");
+      overlay.id="pauseOverlay"; overlay.className="pause-overlay";
+      overlay.innerHTML = `<div class="emo">⏸</div><div style="font-weight:800;">일시정지됨</div><button class="primary" style="width:auto;padding:12px 26px;" id="resumeBtn">계속하기</button>`;
+      card.appendChild(overlay);
+      document.getElementById("resumeBtn").onclick = togglePause;
+    }
+  } else {
+    if(overlay) overlay.remove();
+  }
+}
+
+/* ======================= 채점 & 결과 ======================= */
+function finalizeQuiz(forced){
+  const elapsed = session.timerMode==="countdown" ? (600 - Math.max(session.seconds,0)) : session.seconds;
+  const results = session.items.map(it => ({
+    qid: it.qid,
+    chosen: session.answers[it.qid] !== undefined ? session.answers[it.qid] : -1,
+    correct: session.answers[it.qid] === it.answer
+  }));
+  const score = results.filter(r=>r.correct).length;
+
+  // 오답노트 갱신
+  results.forEach(r=>{
+    const idx = state.wrongBank.indexOf(r.qid);
+    if(r.correct){ if(idx>-1) state.wrongBank.splice(idx,1); }
+    else { if(idx===-1) state.wrongBank.push(r.qid); }
+  });
+
+  if(session.mode==="daily"){
+    state.history[todayKey] = { setId: session.items[0].setId, score, total: session.items.length, seconds: elapsed, results };
+    state.sessionTimes.push(elapsed);
+  }
+  saveState(state);
+
+  const answersMap = {}; results.forEach(r=>answersMap[r.qid]=r.chosen);
+  renderResult({ items: session.items, answersMap, elapsedSeconds: elapsed, mode: session.mode });
+}
+
+function renderResult({items, answersMap, elapsedSeconds, mode}){
+  const total = items.length;
+  const score = items.filter(it => answersMap[it.qid]===it.answer).length;
+  const isDaily = mode==="daily";
+  const metGoal = elapsedSeconds<=600;
+  const bonusCount = getBonusCount();
+  const freeLeft = Math.max(0, FREE_BONUS_PER_DAY - bonusCount);
+  const moreBtnHtml = freeLeft>0
+    ? `<button class="bonus-btn" id="moreBtn">➕ 1세트 더 풀기 <span style="opacity:.75;font-weight:700;">(무료 ${freeLeft}회 남음)</span></button>`
+    : `<button class="ad-btn" id="moreBtn">📺 광고 보고 1세트 더 풀기</button>`;
+
+  root.innerHTML = `
+  <div class="screen">
+    <div class="card score-card">
+      <div class="score">${score}<span> / ${total}</span></div>
+      ${isDaily ? `
+        <div class="time-line">${fmtMMSS(elapsedSeconds)} 컷!</div>
+        <div class="goal-badge ${metGoal?'good':'bad'}">${metGoal ? "10분 목표 성공 🎯" : "10분 목표 살짝 초과"}</div>
+      ` : `
+        <div class="time-line">총 소요 시간 ${fmtMMSS(elapsedSeconds)}</div>
+      `}
+    </div>
+
+    <div class="card" id="reviewList"></div>
+
+    <div class="result-actions">
+      <button class="share-btn" id="shareBtn">친구에게 기록 공유하기</button>
+      ${moreBtnHtml}
+      <button class="ghost" id="homeBtn">홈으로</button>
+    </div>
+  </div>
+  `;
+
+  const list = document.getElementById("reviewList");
+  items.forEach((it, i) => {
+    const chosen = answersMap[it.qid];
+    const correct = chosen === it.answer;
+    const row = document.createElement("div");
+    row.className = "review-row";
+    row.innerHTML = `
+      <div class="mark ${correct?'o':'x'}">${correct?'O':'X'}</div>
+      <div class="rtxt">${i+1}번 문제</div>
+      <div class="chev">▾</div>
+    `;
+    const exp = document.createElement("div");
+    exp.className = "review-explain";
+    exp.innerHTML = `<b>${CIRC[it.answer]} 정답.</b> ${escapeHtml(it.explain)}`;
+    row.onclick = () => exp.classList.toggle("show");
+    list.appendChild(row);
+    list.appendChild(exp);
+  });
+
+  document.getElementById("homeBtn").onclick = renderHome;
+  document.getElementById("shareBtn").onclick = () => doShare(isDaily, elapsedSeconds);
+  document.getElementById("moreBtn").onclick = freeLeft>0 ? startFreeBonusSet : openAdModal;
+}
+
+function startFreeBonusSet(){
+  addBonusCount();
+  const randIdx = Math.floor(Math.random()*QUESTION_SETS.length);
+  startQuiz("practice", QUESTION_SETS[randIdx]);
+}
+
+function doShare(isDaily, elapsedSeconds){
+  const text = isDaily
+    ? `오늘의 10분 영어 ${fmtMMSS(elapsedSeconds)} 컷! 너는 몇 분 걸림?`
+    : `영어 독해 연습 ${fmtMMSS(elapsedSeconds)} 컷! 너는 몇 분 걸림?`;
+  if(navigator.share){
+    navigator.share({text}).catch(()=>{ copyToClipboard(text); });
+  } else {
+    copyToClipboard(text);
+  }
+}
+function copyToClipboard(text){
+  try{
+    navigator.clipboard.writeText(text).then(
+      ()=>showToast("복사했어요! 친구에게 붙여넣기 해보세요"),
+      ()=>showToast(text)
+    );
+  }catch(e){ showToast(text); }
+}
+
+/* 보상형 광고 자리 — TODO: 실제 서비스에서는 @apps-in-toss/web-framework의
+   보상형 광고 API로 교체하세요. 지금은 테스트용 스텁입니다. */
+function openAdModal(){
+  const back = document.createElement("div");
+  back.className = "modal-back";
+  back.innerHTML = `
+    <div class="modal-box">
+      <div class="emo">📺</div>
+      <h3>보상형 광고 (준비 중)</h3>
+      <p>실제 서비스에서는 여기에 토스 보상형 광고가 연결돼요.<br>지금은 테스트로 바로 보너스 세트를 드릴게요!</p>
+      <button class="primary" id="adWatchBtn">광고 시청 완료 (테스트)</button>
+    </div>
+  `;
+  document.body.appendChild(back);
+  document.getElementById("adWatchBtn").onclick = () => {
+    back.remove();
+    addBonusCount();
+    const randIdx = Math.floor(Math.random()*QUESTION_SETS.length);
+    startQuiz("practice", QUESTION_SETS[randIdx]);
+  };
+}
+
+/* ======================= 시작 ======================= */
+renderSplash();
+</script>
+</body>
+</html>
